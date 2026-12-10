@@ -1,0 +1,106 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect a KTH2 sensor",
+        "description": "Choose how the sensor connects to Home Assistant. The integration uses HA's shared Modbus connection. The next step lets you customise the register map for other devices.",
+        "data": {
+          "connection_type": "Connection type"
+        }
+      },
+      "settings": {
+        "title": "Connection details",
+        "description": "Slave id is the device address from the manual, a number (default 1). For a serial server use its IP and listening port.",
+        "data": {
+          "host": "Host / IP address (serial server IP)",
+          "port": "TCP port (e.g. 502)",
+          "serial_port": "Serial port (e.g. COM3 or /dev/ttyUSB0)",
+          "baud_rate": "Baud rate",
+          "parity": "Parity",
+          "slave_id": "Slave id (device address, number)",
+          "poll_interval_ms": "Polling interval (ms)"
+        }
+      },
+      "registers": {
+        "title": "Register map (editable for other devices)",
+        "description": "Defaults match the KTH2-R/RL. For other sensors, enter register addresses (decimal), scale and sign from the device manual. 768 = 0x0300. Keep defaults if unsure.",
+        "data": {
+          "temperature_register": "Temperature register address (decimal, KTH2=768 = 0x0300)",
+          "humidity_register": "Humidity register address (decimal, KTH2=769 = 0x0301)",
+          "register_type": "Register type / function code",
+          "temperature_scale": "Temperature scale (KTH2=0.1)",
+          "humidity_scale": "Humidity scale (KTH2=0.1)",
+          "temperature_signed": "Temperature is signed (two's complement)",
+          "humidity_signed": "Humidity is signed",
+          "enable_device_info": "Read model/version/name (KTH2 specific; disable for other sensors)",
+          "enable_writable": "Create writable entities (offsets/slave/baud/parity; disable for other sensors)"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Failed to connect. Check the IP/port, that the serial server is in TCP Server / transparent RTU mode, that the slave id is a number (default 1), and that no other program holds the device.",
+      "no_response": "TCP connected but the device did not answer. Check serial server wiring/mode, sensor power, and that no other program holds the device."
+    },
+    "abort": {
+      "already_configured": "This device is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "KTH2 options",
+        "data": {
+          "poll_interval_ms": "Polling interval (ms)",
+          "temperature_register": "Temperature register address (decimal, KTH2=768 = 0x0300)",
+          "humidity_register": "Humidity register address (decimal, KTH2=769 = 0x0301)",
+          "register_type": "Register type / function code",
+          "temperature_scale": "Temperature scale (KTH2=0.1)",
+          "humidity_scale": "Humidity scale (KTH2=0.1)",
+          "temperature_signed": "Temperature is signed (two's complement)",
+          "humidity_signed": "Humidity is signed",
+          "enable_device_info": "Read model/version/name (KTH2 specific; disable for other sensors)",
+          "enable_writable": "Create writable entities (offsets/slave/baud/parity; disable for other sensors)"
+        },
+        "description": "Change the polling interval (ms) and register map for other devices. The integration reloads automatically."
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "temperature": {
+        "name": "Temperature"
+      },
+      "humidity": {
+        "name": "Humidity"
+      },
+      "device_model": {
+        "name": "Device model"
+      },
+      "software_version": {
+        "name": "Firmware version"
+      },
+      "device_name": {
+        "name": "Device name"
+      }
+    },
+    "number": {
+      "temperature_offset": {
+        "name": "Temperature offset"
+      },
+      "humidity_offset": {
+        "name": "Humidity offset"
+      },
+      "slave_id": {
+        "name": "Modbus slave id"
+      }
+    },
+    "select": {
+      "baud_rate": {
+        "name": "Baud rate"
+      },
+      "parity": {
+        "name": "Parity"
+      }
+    }
+  }
+}

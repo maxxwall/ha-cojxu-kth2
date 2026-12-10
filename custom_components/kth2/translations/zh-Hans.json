@@ -1,0 +1,106 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "选择连接方式",
+        "description": "请选择设备与 Home Assistant 的连接方式。集成使用 Home Assistant 共享的 MODBUS 连接。下一步可自定义寄存器映射以适配其他设备。",
+        "data": {
+          "connection_type": "连接方式"
+        }
+      },
+      "settings": {
+        "title": "填写连接参数",
+        "description": "从站地址即说明书中的「设备地址」，为一个数字（出厂默认 1）。串口服务器模式下填写其 IP 与监听端口（图中为 502）。",
+        "data": {
+          "host": "主机 / IP 地址（串口服务器 IP）",
+          "port": "TCP 端口（如 502）",
+          "serial_port": "串口（如 COM3 或 /dev/ttyUSB0）",
+          "baud_rate": "波特率",
+          "parity": "校验位",
+          "slave_id": "从站地址（设备地址，数字）",
+          "poll_interval_ms": "轮询间隔（毫秒）"
+        }
+      },
+      "registers": {
+        "title": "寄存器配置（其他设备可修改）",
+        "description": "默认值适用于 KTH2-R/RL。适配其他温湿度传感器时，按设备手册填写寄存器地址（十进制）、缩放与符号；寄存器地址 768 = 0x0300。不确定时可保留默认。",
+        "data": {
+          "temperature_register": "温度寄存器地址（十进制，KTH2=768 即 0x0300）",
+          "humidity_register": "湿度寄存器地址（十进制，KTH2=769 即 0x0301）",
+          "register_type": "寄存器类型 / 功能码",
+          "temperature_scale": "温度缩放系数（KTH2=0.1）",
+          "humidity_scale": "湿度缩放系数（KTH2=0.1）",
+          "temperature_signed": "温度为有符号数（负数用补码）",
+          "humidity_signed": "湿度为有符号数",
+          "enable_device_info": "读取设备型号/版本/名称（KTH2 特有，其他设备可关）",
+          "enable_writable": "创建可写实体（偏移/从站地址/波特率/校验，其他设备可关）"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "无法连接设备。请确认：IP 与端口正确、串口服务器模式为 TCP Server 且数据帧为透明 RTU、从站地址为数字（默认 1）、设备未被其他程序占用。",
+      "no_response": "TCP 已连通但设备未应答。请检查串口服务器接线、工作模式、传感器是否通电，且未被其他程序占用。"
+    },
+    "abort": {
+      "already_configured": "该设备已配置。"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "KTH2 选项",
+        "data": {
+          "poll_interval_ms": "轮询间隔（毫秒）",
+          "temperature_register": "温度寄存器地址（十进制，KTH2=768 即 0x0300）",
+          "humidity_register": "湿度寄存器地址（十进制，KTH2=769 即 0x0301）",
+          "register_type": "寄存器类型 / 功能码",
+          "temperature_scale": "温度缩放系数（KTH2=0.1）",
+          "humidity_scale": "湿度缩放系数（KTH2=0.1）",
+          "temperature_signed": "温度为有符号数（负数用补码）",
+          "humidity_signed": "湿度为有符号数",
+          "enable_device_info": "读取设备型号/版本/名称（KTH2 特有，其他设备可关）",
+          "enable_writable": "创建可写实体（偏移/从站地址/波特率/校验，其他设备可关）"
+        },
+        "description": "可修改轮询间隔（毫秒）及寄存器映射以适配其他设备。修改后集成自动重载。"
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "temperature": {
+        "name": "温度"
+      },
+      "humidity": {
+        "name": "湿度"
+      },
+      "device_model": {
+        "name": "设备型号"
+      },
+      "software_version": {
+        "name": "固件版本"
+      },
+      "device_name": {
+        "name": "设备名称"
+      }
+    },
+    "number": {
+      "temperature_offset": {
+        "name": "温度偏移值"
+      },
+      "humidity_offset": {
+        "name": "湿度偏移值"
+      },
+      "slave_id": {
+        "name": "Modbus 从站地址"
+      }
+    },
+    "select": {
+      "baud_rate": {
+        "name": "波特率"
+      },
+      "parity": {
+        "name": "校验位"
+      }
+    }
+  }
+}
